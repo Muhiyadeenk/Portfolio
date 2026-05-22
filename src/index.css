@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glassmorphism {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.2)];
+  }
+  
+  .text-glow-primary {
+    text-shadow: 0 0 20px rgba(230, 163, 124, 0.4);
+  }
+  
+  .box-glow-primary {
+    box-shadow: 0 0 20px rgba(230, 163, 124, 0.2);
+  }
+  
+  .cinematic-gradient {
+    background: linear-gradient(to top, rgba(3, 3, 3, 1) 0%, rgba(3, 3, 3, 0.2) 40%, rgba(3, 3, 3, 0.6) 100%);
+  }
+
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(to right, rgba(230, 163, 124, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(230, 163, 124, 0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.1) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.1) 100%);
+  }
+
+  .glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.4;
+    mix-blend-mode: screen;
+    animation: float-orb 20s infinite ease-in-out alternate;
+  }
+
+  @keyframes float-orb {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, -80px) scale(1.1); }
+    66% { transform: translate(-40px, 40px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  .aurora-bg {
+    background: #030303;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .aurora-bg::before,
+  .aurora-bg::after,
+  .aurora-blob {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    mix-blend-mode: screen;
+    animation: aurora-float 20s infinite alternate ease-in-out;
+  }
+
+  .aurora-bg::before {
+    top: -10%;
+    left: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(230, 163, 124, 0.15) 0%, transparent 60%);
+    animation-duration: 25s;
+  }
+
+  .aurora-bg::after {
+    bottom: -10%;
+    right: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(212, 140, 106, 0.15) 0%, transparent 60%);
+    animation-duration: 22s;
+    animation-delay: -5s;
+  }
+
+  .aurora-blob {
+    top: 20%;
+    left: 40%;
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, rgba(193, 117, 88, 0.1) 0%, transparent 60%);
+    animation-duration: 18s;
+    animation-delay: -10s;
+  }
+
+  @keyframes aurora-float {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    33% { transform: translate(5vw, 5vh) scale(1.1) rotate(10deg); }
+    66% { transform: translate(-5vw, -5vh) scale(0.9) rotate(-10deg); }
+    100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(230, 163, 124, 0.2) 50%, transparent 100%);
+    position: relative;
+    z-index: 10;
+  }
+  .section-divider::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #E6A37C;
+    box-shadow: 0 0 10px #E6A37C, 0 0 20px #E6A37C;
+  }
+}
+

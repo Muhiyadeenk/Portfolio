@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
+import ScrollSpy from './components/ScrollSpy';
 import Hero from './sections/Hero';
 import Lenis from '@studio-freight/lenis';
 import About from './sections/About';
@@ -141,6 +142,7 @@ function App() {
             transition={{ duration: 1 }}
           >
             <Navbar />
+            <ScrollSpy />
             <Hero />
             <div className="section-divider" />
             <About />

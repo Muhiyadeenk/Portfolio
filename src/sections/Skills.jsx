@@ -59,7 +59,7 @@ export default function Skills() {
   const tabs = Object.keys(skillsData);
 
   return (
-    <section id="skills" className="relative w-full py-12 md:py-24 bg-background z-10 overflow-hidden">
+    <section id="skills" className="relative w-full py-12 md:py-24 bg-background z-10">
       {/* Background ambient glow */}
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -178,7 +178,7 @@ export default function Skills() {
         </BlurFade>
 
           {/* Right Column: Orbiting Skills Visualization */}
-          <BlurFade delay={0.3} inView className="flex items-center justify-center lg:justify-end w-full mt-12 lg:mt-0">
+          <BlurFade delay={0.3} inView className="flex items-center justify-center w-full mt-4 lg:mt-0">
             <OrbitingSkills />
           </BlurFade>
 

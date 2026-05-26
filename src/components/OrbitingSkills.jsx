@@ -231,14 +231,18 @@ export default function OrbitingSkills() {
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth;
-      if (width < 380) {
-        setScale(0.55);
-      } else if (width < 480) {
-        setScale(0.68);
+      if (width < 360) {
+        setScale(0.42);
+      } else if (width < 420) {
+        setScale(0.48);
+      } else if (width < 520) {
+        setScale(0.56);
       } else if (width < 640) {
-        setScale(0.8);
+        setScale(0.65);
+      } else if (width < 768) {
+        setScale(0.75);
       } else if (width < 1024) {
-        setScale(0.9);
+        setScale(0.85);
       } else {
         setScale(1);
       }
@@ -272,10 +276,15 @@ export default function OrbitingSkills() {
     { radius: 200, glowColor: 'accent', delay: 1.5 }
   ];
 
+  // Outer orbit (200px) + largest icon half (25px) + small buffer (10px) = 235px
+  // Total diameter = 235 * 2 = 470px — scale this so container always contains everything
+  const containerSize = Math.round((200 + 35) * 2 * scale);
+
   return (
-    <div className="w-full flex items-center justify-center overflow-visible">
+    <div className="w-full flex items-center justify-center">
       <div 
-        className="relative w-full max-w-[500px] aspect-square flex items-center justify-center"
+        className="relative flex items-center justify-center overflow-hidden rounded-full"
+        style={{ width: `${containerSize}px`, height: `${containerSize}px` }}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >

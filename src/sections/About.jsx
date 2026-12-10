@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Code, Server, Layout, ShieldCheck } from 'lucide-react';
 import { useRef } from 'react';
-import profileImg from '../assets/p3.jpeg';
+import profileImg from '../assets/mk.jpeg';
 import { BlurFade } from '@/components/ui/blur-fade';
 
 export default function About() {
@@ -64,10 +64,10 @@ export default function About() {
               
               <motion.div variants={textVariants} className="space-y-6 text-lg text-foreground/70 font-light leading-relaxed max-w-2xl">
                 <p>
-                  I'm a <span className="text-primary font-medium">Python Full Stack Developer</span> focused on building scalable, high-performance web applications. With expertise in React and Django, I bridge the gap between stunning frontend interfaces and robust backend architectures.
+                  I'm a <span className="text-primary font-medium">Full Stack Developer and AI Trainer</span> passionate about building scalable, high-performance web applications and exploring emerging technologies. With expertise in Python, Django, React.js, and PostgreSQL, I transform ideas into powerful digital solutions.
                 </p>
                 <p>
-                  I specialize in REST APIs, seamless system integrations, and blending technical precision with modern UI/UX design to craft visually engaging software solutions.
+                  I specialize in REST API development, database management, AI integration, and modern UI/UX. Alongside software development, I train students in AI tools and technologies, inspiring innovation and practical learning.
                 </p>
               </motion.div>
               

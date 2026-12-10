@@ -8,7 +8,8 @@ const TITLES = [
   "Full Stack Developer",
   "Python Developer",
   "React Developer",
-  "Django Developer"
+  "Django Developer",
+  "AI Trainer"
 ];
 
 const leftAlignVariant = {
